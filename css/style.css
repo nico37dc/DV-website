@@ -292,3 +292,25 @@ figcaption {
   color: #666;
   font-size: 13px;
 }
+
+/* ------------------------------------------------------------------ */
+/* Section 3: year selection above the boxplot                         */
+/* ------------------------------------------------------------------ */
+
+.chart-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 5px 0 10px;
+  font-size: 14px;
+}
+
+.chart-controls select {
+  font-family: inherit;
+  font-size: 14px;
+  padding: 3px 6px;
+  color: #25282a;
+  background-color: white;
+  border: 1px solid #c9d0da;
+  border-radius: 4px;
+}

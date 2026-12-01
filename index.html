@@ -14,12 +14,15 @@
     <!-- D3.js v7 for the charts -->
     <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
     <script src="js/charts.js" defer></script>
+    <!-- Section 3 charts; uses the helpers defined in charts.js, so it comes after it -->
+    <script src="js/charts-time.js" defer></script>
   </head>
   <body>
     <header>
       <nav>
         <a href="#project">Project</a>
         <a href="#visualizations">AI adoption</a>
+        <a href="#over-time">Over time</a>
       </nav>
       <div class="title">
         <h1>Mapping the Impact of AI through Data</h1>
@@ -262,6 +265,110 @@
           in the tooltips. Data downloaded from the Eurostat API in November
           2026 and prepared with <code>scripts/prepare_data.py</code>.
         </p>
+      </section>
+
+      <!-- Section 3: time and distributions (charts are drawn by js/charts-time.js) -->
+      <section id="over-time">
+        <h2>How AI Adoption Evolves Over Time</h2>
+        <p class="section-subtitle">
+          Trends and distributions of AI use in European enterprises
+        </p>
+        <p>
+          This section uses the same Eurostat survey (isoc_eb_ai): the share of
+          enterprises with at least 10 employees that use at least one AI
+          technology. The survey covers 2021, 2023, 2024 and 2025; there was no
+          survey in 2022, so no value is shown or estimated for that year. The
+          first chart follows the EU average and a few contrasting countries
+          over time, the second shows how the 27 countries are spread within
+          each size class, and the third combines both views: it shows the
+          distribution of all countries year by year.
+        </p>
+
+        <!-- Chart 7: line chart -->
+        <figure class="chart-figure">
+          <h3>AI use doubled across the EU between 2023 and 2025</h3>
+          <div
+            id="chart-line"
+            class="chart"
+            role="img"
+            aria-label="Line chart: share of enterprises using AI from 2021 to 2025 for the EU-27, Denmark, Germany, Italy and Romania. There is no data for 2022. All lines rise steeply after 2023; Denmark goes from 15% in 2023 to 42% in 2025, the EU from 8% to 20%."
+          ></div>
+          <p class="chart-text">
+            Between 2021 and 2023 almost nothing happened: the EU average stayed
+            at about 8%, and Denmark even dropped from 24% to 15%. After 2023
+            every line rises steeply, and the EU share more than doubles to 20%
+            in 2025. Because the leaders grow faster, the gap between Denmark
+            (42%) and Romania (5%) widens from 14 to 37 percentage points.
+          </p>
+          <figcaption>
+            Line chart. Enterprises with 10+ employees; dots mark the survey
+            years, the grey band marks 2022 (no survey). Source:
+            <a
+              href="https://ec.europa.eu/eurostat/databrowser/view/isoc_eb_ai/default/table?lang=en"
+              >Eurostat, isoc_eb_ai</a
+            >.
+          </figcaption>
+        </figure>
+
+        <!-- Chart 8: boxplot with jittered points -->
+        <figure class="chart-figure">
+          <h3>The larger the enterprises, the higher and more spread out AI use</h3>
+          <div class="chart-controls">
+            <label for="box-year">Year:</label>
+            <select id="box-year"></select>
+          </div>
+          <div
+            id="chart-box"
+            class="chart"
+            role="img"
+            aria-label="Boxplot with one dot per EU country: share of enterprises using AI by size class. In 2025 the median country is at 17% for small, 30% for medium and 53% for large enterprises."
+          ></div>
+          <p class="chart-text">
+            Each dot is one EU country; the box covers the middle half of the
+            countries and the line inside it is the median. In 2025 the median
+            country reaches 17% for small, 30% for medium and 53% for large
+            enterprises. The spread grows with size as well: among large
+            enterprises the countries range from 21% (Romania) to 79%
+            (Finland).
+          </p>
+          <figcaption>
+            Boxplot with jittered points. 27 EU countries, whiskers up to 1.5
+            times the box height; the dashed line marks the EU-27 average.
+            Source:
+            <a
+              href="https://ec.europa.eu/eurostat/databrowser/view/isoc_eb_ai/default/table?lang=en"
+              >Eurostat, isoc_eb_ai</a
+            >.
+          </figcaption>
+        </figure>
+
+        <!-- Chart 9 (extra): ridgeline plot -->
+        <figure class="chart-figure">
+          <h3>Year by year, the whole distribution moves right and spreads out</h3>
+          <div
+            id="chart-ridgeline"
+            class="chart"
+            role="img"
+            aria-label="Ridgeline plot: one density curve per survey year (2021, 2023, 2024, 2025) showing how the 27 EU countries are distributed by their share of enterprises using AI. The curves for 2021 and 2023 are narrow and close to 5 to 10%; the 2025 curve is wide and centred near 20%."
+          ></div>
+          <p class="chart-text">
+            Each curve shows how the 27 countries are spread along the
+            percentage scale, and the small ticks below are the individual
+            countries. In 2021 and 2023 the curves are narrow and peak below
+            10%. By 2025 the median country has moved to 20% and the curve
+            is much wider (from 5% to 42%), so countries are moving apart,
+            not converging.
+          </p>
+          <figcaption>
+            Ridgeline plot (extra). Enterprises with 10+ employees, kernel
+            density estimate with a Gaussian kernel (bandwidth 3 percentage
+            points); the dotted white line marks the median country. Source:
+            <a
+              href="https://ec.europa.eu/eurostat/databrowser/view/isoc_eb_ai/default/table?lang=en"
+              >Eurostat, isoc_eb_ai</a
+            >.
+          </figcaption>
+        </figure>
       </section>
     </main>
 

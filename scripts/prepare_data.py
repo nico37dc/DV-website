@@ -14,6 +14,18 @@ Output files in data/:
                         (E_AI_TANY), per country, size class and year
     ai_intensity.csv  - EU27, latest year: enterprises split by how many
                         AI technologies they use (0, 1, 2, 3+), per size class
+    ai_enterprises.csv - same indicator as ai_adoption.csv in a tidy, minimal
+                        format for section 3 ("How AI adoption evolves over
+                        time"): country_code, country_name, year, size_class,
+                        value, flag
+
+Filter used for all files (codes checked in the raw data):
+    indic_is = E_AI_TANY  (enterprises using at least one AI technology)
+    unit     = PC_ENT     (% of enterprises)
+    nace_r2  = C10-S951_X_K (only value in the dataset: all sectors except
+                             the financial sector)
+    size_emp = GE10, 10-49, 50-249, GE250
+    geo      = the 27 EU member states + EU27_2020
 """
 
 import csv
@@ -123,6 +135,23 @@ def main():
                 "value": round(value, 2),
             })
     write_csv("ai_intensity.csv", intensity)
+
+    # --- 3) ai_enterprises.csv: tidy version for section 3 (time + distribution) ---
+    # One row per country, year and size class. Years without a survey (2022)
+    # simply have no rows: we never fill in missing values.
+    enterprises = [
+        {
+            "country_code": d["geo"],
+            "country_name": d["country"],
+            "year": int(d["year"]),
+            "size_class": d["size"],
+            "value": d["value"],
+            "flag": d["flag"],
+        }
+        for d in adoption
+    ]
+    enterprises.sort(key=lambda d: (d["country_code"], d["size_class"], d["year"]))
+    write_csv("ai_enterprises.csv", enterprises)
 
 
 def write_csv(name, records):
