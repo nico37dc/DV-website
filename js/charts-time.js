@@ -479,19 +479,21 @@ function drawRidgeline(data) {
       .attr("stroke-dasharray", "3 2");
   });
 
-  // Rug: one small tick per country just below the baseline. The ticks are
-  // drawn after all curves, so the next year's curve does not cover them;
-  // a white line behind each tick keeps it visible on dark fills.
+  // Rug: one small tick per country, just above the baseline of its own year
+  // (inside its own curve, so it is clear which year it belongs to and it
+  // does not collide with the x axis). The ticks are drawn after all curves,
+  // so the next year's curve does not cover them; a white line behind each
+  // tick keeps it visible on dark fills.
   const rug = g
     .selectAll("g.rug")
     .data(ridges.flatMap((r) => r.rows))
     .join("g")
     .attr("class", "rug")
     .attr("transform", (d) => `translate(${x(d.value)},${baseline(d.year)})`);
-  rug.append("line").attr("y1", 2).attr("y2", 11).attr("stroke", "white").attr("stroke-width", 3.5);
-  rug.append("line").attr("y1", 2).attr("y2", 11).attr("stroke", "#25282a").attr("stroke-width", 1.5);
+  rug.append("line").attr("y1", -10).attr("y2", -1).attr("stroke", "white").attr("stroke-width", 3.5);
+  rug.append("line").attr("y1", -10).attr("y2", -1).attr("stroke", "#25282a").attr("stroke-width", 1.5);
   // Wider invisible target for hover / tap
-  rug.append("rect").attr("x", -4).attr("y", 0).attr("width", 8).attr("height", 12).attr("fill", "transparent");
+  rug.append("rect").attr("x", -4).attr("y", -12).attr("width", 8).attr("height", 12).attr("fill", "transparent");
   addTooltip(rug, rowTooltip);
 }
 
